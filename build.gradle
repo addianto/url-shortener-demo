@@ -1,24 +1,18 @@
 plugins {
   id 'java'
-  id 'org.springframework.boot' version '3.4.2'
+  id 'org.springframework.boot' version '4.0.2'
   id 'io.spring.dependency-management' version '1.1.7'
   id 'org.springdoc.openapi-gradle-plugin' version "1.9.0"
   id "jacoco"
-  id "org.sonarqube" version "6.0.1.5171"
+  id "org.sonarqube" version "7.1.0.6387"
 }
 
 group = 'org.fasilkom'
-version = '0.0.1-SNAPSHOT'
+version = '0.1.1-SNAPSHOT'
 
 java {
   toolchain {
-    languageVersion = JavaLanguageVersion.of(17)
-  }
-}
-
-configurations {
-  compileOnly {
-    extendsFrom annotationProcessor
+    languageVersion = JavaLanguageVersion.of(25)
   }
 }
 
@@ -29,11 +23,9 @@ repositories {
 dependencies {
   implementation 'org.springframework.boot:spring-boot-starter-web'
   implementation 'org.springframework.boot:spring-boot-starter'
-  implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.4'
+  implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.0.1'
 
-  compileOnly 'org.projectlombok:lombok'
   developmentOnly 'org.springframework.boot:spring-boot-devtools'
-  annotationProcessor 'org.projectlombok:lombok'
   testImplementation 'org.springframework.boot:spring-boot-starter-test'
   testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
@@ -43,22 +35,22 @@ dependencies {
 
 tasks.named('test') {
   useTestNG()
+  finalizedBy jacocoTestReport
 }
 
 jacocoTestReport {
+  dependsOn test
   reports {
     xml.required = true
+    html.required = true
   }
-}
-
-plugins.withType(JacocoPlugin) {
-  tasks["test"].finalizedBy 'jacocoTestReport'
 }
 
 sonar {
   properties {
-    property("sonar.projectKey", "afifun51_url-shortener-demo")
-    property("sonar.organization", "afifun51")
+    // Reminder: if you want to set up your own SonarCloud analysis, please adjust the values of sonar.projectKey and sonar.organization to your own
+    property("sonar.projectKey", "addianto_url-shortener-demo")
+    property("sonar.organization", "addianto-github")
     property("sonar.host.url", "https://sonarcloud.io")
     property("sonar.coverage.jacoco.xmlReportPaths", "build/reports/jacoco/test/jacocoTestReport.xml")
   }
