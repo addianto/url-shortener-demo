@@ -35,22 +35,22 @@ dependencies {
 
 tasks.named('test') {
   useTestNG()
+  finalizedBy jacocoTestReport
 }
 
 jacocoTestReport {
+  dependsOn test
   reports {
     xml.required = true
+    html.required = true
   }
-}
-
-plugins.withType(JacocoPlugin) {
-  tasks["test"].finalizedBy 'jacocoTestReport'
 }
 
 sonar {
   properties {
-    property("sonar.projectKey", "afifun51_url-shortener-demo")
-    property("sonar.organization", "afifun51")
+    // Reminder: if you want to set up your own SonarCloud analysis, please adjust the values of sonar.projectKey and sonar.organization to your own
+    property("sonar.projectKey", "addianto_url-shortener-demo")
+    property("sonar.organization", "addianto-github")
     property("sonar.host.url", "https://sonarcloud.io")
     property("sonar.coverage.jacoco.xmlReportPaths", "build/reports/jacoco/test/jacocoTestReport.xml")
   }
